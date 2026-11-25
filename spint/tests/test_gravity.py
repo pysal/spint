@@ -2108,6 +2108,7 @@ class TestGravity:
         assert pytest.approx(model.D2) == 0.946661920897
         assert pytest.approx(model.adj_D2) == 0.929870303401
         assert pytest.approx(model.SSI) == 0.811852110904
+        assert pytest.approx(model.CPC) == 0.8845293408539225
         assert pytest.approx(model.pseudoR2) == 0.943539912198
         assert pytest.approx(model.adj_pseudoR2) == 0.943335452826
         assert pytest.approx(model.SRMSE) == 0.37925654532618808

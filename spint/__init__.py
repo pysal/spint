@@ -7,7 +7,7 @@ from .dispersion import alpha_disp, phi_disp
 from .flow_accessibility import Accessibility
 from .gravity import Attraction, Doubly, Gravity, Production
 from .utils import (
-    # CPC,  # problem -- `Y` not defined inside function -- inoperable
+    CPC,
     sorensen,
     srmse,
 )
