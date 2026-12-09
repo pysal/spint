@@ -28,11 +28,11 @@ def phi_disp(model):
     Parameters
     ----------
     model       : Model results class
-                  function can only be called on a sucessfully fitted model
+                  function can only be called on a successfully fitted model
                   which has a valid response variable, y, and a valid
                   predicted response variable, yhat.
     alt_var     : function
-                  specifies an alternative varaince as a function of mu.
+                  specifies an alternative variance as a function of mu.
                   Function must take a single scalar as input and return a
                   single scalar as output
     Returns
@@ -64,8 +64,8 @@ def alpha_disp(model, alt_var=lambda x: x):
     alt_var() specifies an alternative variance as a function of mu.
     alt_var=lambda x:x corresponds to an alternative hypothesis of a negative
     binomimal model with a linear variance function and alt_var=lambda
-    x:x**2 correspinds to an alternative hypothesis of a negative binomial
-    model with a quadratic varaince function.
+    x:x**2 corresponds to an alternative hypothesis of a negative binomial
+    model with a quadratic variance function.
 
     alpha > 0: overdispersion
     alpha = 1: equidispersion
@@ -74,11 +74,11 @@ def alpha_disp(model, alt_var=lambda x: x):
     Parameters
     ----------
     model       : Model results class
-                  function can only be called on a sucessfully fitted model
+                  function can only be called on a successfully fitted model
                   which has a valid response variable, y, and a valid
                   predicted response variable, yhat.
     alt_var     : function
-                  specifies an alternative varaince as a function of mu.
+                  specifies an alternative variance as a function of mu.
                   Function must take a single scalar as input and return a
                   single scalar as output
     Returns

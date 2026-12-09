@@ -20,7 +20,7 @@ The module currently supports the calibration of the 'family' of spatial interac
 - attraction-constrained model (destination-constrained)
 - doubly-constrained model
 
-Calibration is carried out using iteratively weighted least squares in a generalized linear modleing framework (Cameron & Trivedi, 2013). These model results have been verified against comparable routines laid out in (Fotheringham and O’Kelly, 1989; Willimans and Fotheringham, 1984) and functions avaialble in R such as GL  or Pythons statsmodels. The estimation of the constrained routines are carried out using sparse data strucutres for lower memory overhead and faster computations.
+Calibration is carried out using iteratively weighted least squares in a generalized linear modleing framework (Cameron & Trivedi, 2013). These model results have been verified against comparable routines laid out in (Fotheringham and O’Kelly, 1989; Willimans and Fotheringham, 1984) and functions available in R such as GL  or Pythons statsmodels. The estimation of the constrained routines are carried out using sparse data structures for lower memory overhead and faster computations.
 
 ## Additional Features
 
@@ -43,11 +43,11 @@ Calibration is carried out using iteratively weighted least squares in a general
 - Functions to compute competing destinations
 - Functions to compute eigenvector spatial filters
 - Parameter estimation via neural networks
-- Universal (determinsitic) models such as the Radiation model and Inverse Population Weighted model
+- Universal (deterministic) models such as the Radiation model and Inverse Population Weighted model
 
 ## Background
 
-* **Cameron, C. A. and Trivedi, P. K.** (2014). *Regression analyis of count data*. Cambridge University Press. DOI: [10.1017/CBO9781139013567](https://doi.org/10.1017/CBO9781139013567)
+* **Cameron, C. A. and Trivedi, P. K.** (2014). *Regression analysis of count data*. Cambridge University Press. DOI: [10.1017/CBO9781139013567](https://doi.org/10.1017/CBO9781139013567)
 * **Fotheringham, A. S. and O'Kelly, M. E.** (1989). *Spatial Interaction Models: Formulations and Applications*. London: Kluwer Academic Publishers.
 * **Williams, P. A. and Fotheringham, A. S.** (1984), *The Calibration of Spatial Interaction Models by Maximum Likelihood Estimation with Program SIMODEL*, Geographic Monograph Series, 7, Department of Geography, Indiana University.
 * **Wilson, A. G.** (1971). *A Family of Spatial Interaction Models, and Associated Developments*. Environment and Planning A, 3, 1–32. DOI: [10.1068/a030001](https://doi.org/10.1068/a030001)

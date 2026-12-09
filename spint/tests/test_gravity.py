@@ -2,7 +2,7 @@
 Tests for gravity-style spatial interaction models
 
 Test data is the Austria migration dataset used in Dennet's (2012) practical primer
-on spatial interaction modeling. The data was made avialable through the
+on spatial interaction modeling. The data was made available through the
 following dropbox link: http://dl.dropbox.com/u/8649795/AT_Austria.csv.
 The data has been pre-filtered so that there are no intra-zonal flows,
 

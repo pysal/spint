@@ -162,13 +162,13 @@ def Accessibility(
         n x 1; the flow volume column in the origin-destination edgelist
     masses : array of numbers
         n x 1; the DESTINATION masses column in the origin-destination edgelist
-    all_destinations : bolean, Deafult is False
+    all_destinations : boolean, Default is False
         True to consider all the existing destinations as a competing destinations,
         even those where flows does not exist in the data. False to consider only
         those destinations as a competing destinations, which exists in the data.
         This option is only available for flow data that can be represented
         as unipartite graph.
-    is_bipartite : bolean, Deafult is False
+    is_bipartite : boolean, Default is False
         True to predefine the flow graph as bipartite: one where origins and
         destinations are separate entities and where interaction can happen
         only in one direction, from origin to destination.
@@ -243,7 +243,7 @@ def Accessibility(
             * (uniques * [dm])
         )
 
-    # get the sum and covert to series
+    # get the sum and convert to series
     output = (np.sum(output, axis=1)).reshape(nrows).T
 
     return output
