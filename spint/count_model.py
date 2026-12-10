@@ -12,12 +12,12 @@ from spglm.glm import GLM
 class CountModel:
     """
     Base class for variety of count-based models such as Poisson, negative binomial,
-    etc. of the exponetial family.
+    etc. of the exponential family.
 
     Parameters
     ----------
     y           : array
-                  n x 1; n observations of the depedent variable
+                  n x 1; n observations of the dependent variable
     X           : array
                   n x k; design matrix of k explanatory variables
     family      : instance of class 'family'
@@ -30,12 +30,12 @@ class CountModel:
     Attributes
     ----------
     y           : array
-                  n x 1; n observations of the depedent variable
+                  n x 1; n observations of the dependent variable
     X           : array
                   n x k; design matrix of k explanatory variables
     fitted      : boolean
                   False is model has not been fitted and True if it has been
-                  successfully fitted. Deault is False.
+                  successfully fitted. Default is False.
     constant    : boolean
                   True if intercept should be estimated and false otherwise.
                   Default is True.
@@ -79,7 +79,7 @@ class CountModel:
 
     def fit(self, framework="GLM", Quasi=False):
         """
-        Method that fits a particular count model usign the appropriate
+        Method that fits a particular count model using the appropriate
         estimation technique. Models include Poisson GLM, Negative Binomial GLM,
         Quasi-Poisson - at the moment Poisson GLM is the only option.
 

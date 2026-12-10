@@ -203,7 +203,7 @@ class Radiation(Universal):
 
 class PWO(Universal):
     """
-    Population-weighted opportunies (PWO) implements a
+    Population-weighted opportunities (PWO) implements a
     universal model based off of Yan et al. 2014,
     "Universal predictability of mobility patterns in cities".
     Requires slightly more data than Lenormand.

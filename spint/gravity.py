@@ -56,7 +56,7 @@ class BaseGravity(CountModel):
     constant        : boolean
                       True to include intercept in model; True by default
     framework       : string
-                      estimation technique; currently only 'GLM' is avaialble
+                      estimation technique; currently only 'GLM' is available
     Quasi           : boolean
                       True to estimate QuasiPoisson model; should result in same
                       parameters as Poisson but with altered covariance; default
@@ -143,7 +143,7 @@ class BaseGravity(CountModel):
     CPC             : float
                       common part of commuters
     results         : object
-                      full results from estimated model. May contain addtional
+                      full results from estimated model. May contain additional
                       diagnostics
     Example
     -------
@@ -348,7 +348,7 @@ class Gravity(BaseGravity):
     constant        : boolean
                       True to include intercept in model; True by default
     framework       : string
-                      estimation technique; currently only 'GLM' is avaialble
+                      estimation technique; currently only 'GLM' is available
     Quasi           : boolean
                       True to estimate QuasiPoisson model; should result in same
                       parameters as Poisson but with altered covariance; default
@@ -434,7 +434,7 @@ class Gravity(BaseGravity):
     CPC             : float
                       common part of commuters
     results         : object
-                      Full results from estimated model. May contain addtional
+                      Full results from estimated model. May contain additional
                       diagnostics
     Example
     -------
@@ -575,7 +575,7 @@ class Production(BaseGravity):
     constant        : boolean
                       True to include intercept in model; True by default
     framework       : string
-                      estimation technique; currently only 'GLM' is avaialble
+                      estimation technique; currently only 'GLM' is available
     Quasi           : boolean
                       True to estimate QuasiPoisson model; should result in same
                       parameters as Poisson but with altered covariance; default
@@ -661,7 +661,7 @@ class Production(BaseGravity):
     CPC             : float
                       common part of commuters
     results         : object
-                      Full results from estimated model. May contain addtional
+                      Full results from estimated model. May contain additional
                       diagnostics
     Example
     -------
@@ -808,7 +808,7 @@ class Attraction(BaseGravity):
     X               : array
                       n x k, design matrix used in estimation
     framework       : string
-                      estimation technique; currently only 'GLM' is avaialble
+                      estimation technique; currently only 'GLM' is available
     Quasi           : boolean
                       True to estimate QuasiPoisson model; should result in same
                       parameters as Poisson but with altered covariance; default
@@ -890,7 +890,7 @@ class Attraction(BaseGravity):
     CPC             : float
                       common part of commuters
     results         : object
-                      Full results from estimated model. May contain addtional
+                      Full results from estimated model. May contain additional
                       diagnostics
     Example
     -------
@@ -1031,7 +1031,7 @@ class Doubly(BaseGravity):
     X               : array
                       n x k, design matrix used in estimation
     framework       : string
-                      estimation technique; currently only 'GLM' is avaialble
+                      estimation technique; currently only 'GLM' is available
     Quasi           : boolean
                       True to estimate QuasiPoisson model; should result in same
                       parameters as Poisson but with altered covariance; default
@@ -1117,7 +1117,7 @@ class Doubly(BaseGravity):
     CPC             : float
                       common part of commuters
     results         : object
-                      Full results from estimated model. May contain addtional
+                      Full results from estimated model. May contain additional
                       diagnostics
     Example
     -------

@@ -76,6 +76,12 @@ include = [
     "*.ipynb"
 ]
 
+[tool.codespell]
+ignore-words-list = [
+    "doub",
+    "te",
+]
+
 [tool.coverage.run]
 source = ["./spint"]
 

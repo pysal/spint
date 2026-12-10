@@ -33,7 +33,7 @@ class VecMoran:
                       denote which randomization technqiue to use for
                       significance testing; default is 'A' but options are:
 
-                      'A': transate entire vector
+                      'A': translate entire vector
                       'B': shuffle points and redraw vectors
 
     permutations    : int
@@ -46,7 +46,7 @@ class VecMoran:
     ----------
     y               : array
                       original variable
-    w               : W obejct
+    w               : W object
                       original w object
     n               : integer
                       number of vectors
@@ -81,7 +81,7 @@ class VecMoran:
                       denote which randomization technqiue to use for
                       significance testing; default is 'A' but options are:
 
-                      'A': transate entire vector
+                      'A': translate entire vector
                       'B': shuffle points and redraw vectors
 
     permutations    : int

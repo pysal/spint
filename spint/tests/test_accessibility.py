@@ -1,7 +1,7 @@
 """
 Tests for Accessibility function.
 
-The correctness of the function is veryfied by matching the output to
+The correctness of the function is verified by matching the output to
 manually calculated values, using very simple dummy dataset.
 
 """
