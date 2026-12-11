@@ -10,10 +10,12 @@ as count data. Results are verified using corresponding functions in R.
 __author__ = "Taylor Oshan tayoshan@gmail.com"
 
 
+import inspect
+
 import libpysal
 import numpy as np
 import pytest
-from spglm.family import Poisson
+from spglm.family import Poisson, QuasiPoisson
 
 from ..count_model import CountModel
 
@@ -172,3 +174,37 @@ class TestCountModel:
         assert pytest.approx(results.AIC) == 500.85184179938756
         assert pytest.approx(results.D2) == 0.388656011675
         assert pytest.approx(results.adj_D2) == 0.36207583826952761
+
+    def test_default_family_is_none_and_fresh_per_instance(self):
+        default = inspect.signature(CountModel.__init__).parameters["family"].default
+        assert default is None
+
+        m1 = CountModel(self.y, self.X)
+        m2 = CountModel(self.y, self.X)
+        assert isinstance(m1.family, Poisson)
+        assert isinstance(m2.family, Poisson)
+        assert m1.family is not m2.family
+
+        results = m1.fit("GLM")
+        assert results.family is m1.family
+
+    def test_custom_family_passed_to_glm(self):
+        custom_family = QuasiPoisson()
+        model = CountModel(self.y, self.X, family=custom_family)
+        assert model.family is custom_family
+
+        results = model.fit("GLM")
+        assert results.family is custom_family
+
+        poisson_results = CountModel(self.y, self.X).fit("GLM")
+        quasi_results = CountModel(self.y, self.X).fit("GLM", Quasi=True)
+        np.testing.assert_allclose(results.params, quasi_results.params)
+        np.testing.assert_allclose(results.std_err, quasi_results.std_err)
+        np.testing.assert_allclose(results.cov_params, quasi_results.cov_params)
+        assert not np.allclose(results.std_err, poisson_results.std_err)
+
+    def test_quasi_flag_overrides_family_without_mutating_model(self):
+        model = CountModel(self.y, self.X)
+        results = model.fit("GLM", Quasi=True)
+        assert isinstance(results.family, QuasiPoisson)
+        assert isinstance(model.family, Poisson)
