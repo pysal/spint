@@ -21,7 +21,7 @@ class CountModel:
     X           : array
                   n x k; design matrix of k explanatory variables
     family      : instance of class 'family'
-                  default is Poisson()
+                  default is None, which uses Poisson()
     constant    : boolean
                   True if intercept should be estimated and false otherwise.
                   Default is True.
@@ -39,6 +39,8 @@ class CountModel:
     constant    : boolean
                   True if intercept should be estimated and false otherwise.
                   Default is True.
+    family      : instance of class 'family'
+                  Distribution family used for estimation (defaults to Poisson()).
 
     Example
     -------
@@ -64,11 +66,12 @@ class CountModel:
         self,
         y,
         X,
-        family=Poisson(),  # noqa: ARG002, B008 - {Unused method argument: `family`, Do not perform function call}
+        family=None,
         constant=True,
     ):
         self.y = self._check_counts(y)
         self.X = X
+        self.family = Poisson() if family is None else family
         self.constant = constant
 
     def _check_counts(self, y):
@@ -92,14 +95,8 @@ class CountModel:
                              "GLM" | "QUASI" |
         """
         if framework.lower() == "glm":
-            if not Quasi:
-                results = GLM(
-                    self.y, self.X, family=Poisson(), constant=self.constant
-                ).fit()
-            else:
-                results = GLM(
-                    self.y, self.X, family=QuasiPoisson(), constant=self.constant
-                ).fit()
+            family = QuasiPoisson() if Quasi else self.family
+            results = GLM(self.y, self.X, family=family, constant=self.constant).fit()
             return CountModelResults(results)
 
         else:
