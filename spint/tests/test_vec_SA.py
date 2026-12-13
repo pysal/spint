@@ -8,6 +8,7 @@ __author__ = "Taylor Oshan tayoshan@gmail.com"
 
 import numpy as np
 import pytest
+from libpysal.weights import W
 from libpysal.weights.distance import DistanceBand
 
 from ..vec_SA import VecMoran
@@ -29,6 +30,27 @@ class TestVecMoran:
         )
         self.origins = self.vecs[:, 1:3]
         self.dests = self.vecs[:, 3:5]
+
+    @pytest.mark.parametrize(("rand", "permutations"), [("A", 0), ("B", 19)])
+    def test_fixed_weights(self, rand, permutations):
+        band = DistanceBand(self.origins, threshold=9999, alpha=-1.5, binary=False)
+        weights = W(band.neighbors, band.weights)
+        np.random.seed(1)
+        expected = VecMoran(self.vecs, band, rand=rand, permutations=permutations)
+        np.random.seed(1)
+        actual = VecMoran(self.vecs, weights, rand=rand, permutations=permutations)
+        assert pytest.approx(expected.I) == actual.I
+        if permutations:
+            np.testing.assert_allclose(actual.sim, expected.sim)
+
+    def test_mismatched_weights(self):
+        with pytest.raises(ValueError, match="per vector"):
+            VecMoran(self.vecs, W({0: [1], 1: [0]}), permutations=0)
+
+    def test_translation_requires_distance_band_settings(self):
+        band = DistanceBand(self.origins, threshold=9999)
+        with pytest.raises(TypeError, match="threshold"):
+            VecMoran(self.vecs, W(band.neighbors), rand="A")
 
     def test_origin_focused_A(self):
         wo = DistanceBand(self.origins, threshold=9999, alpha=-1.5, binary=False)

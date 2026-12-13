@@ -21,7 +21,9 @@ class VecMoran:
     y               : array
                       variable measured across n origin-destination vectors
     w               : W
-                      spatial weights instance
+                      spatial weights instance. With permutations and rand='A',
+                      distance band settings are required to rebuild the weights
+                      after translating vectors.
     focus           : string
                       denotes whether to calculate the statistic with a focus on
                       spatial proximity between origins or destinations; default
@@ -181,21 +183,20 @@ class VecMoran:
         self.rand = rand
         self.permutations = permutations
         self.two_tailed = two_tailed
-        if isinstance(w, DistanceBand):
-            self.w = w
-        else:
-            raise TypeError("Spatial weight, W, must be of type DistanceBand")
-        try:
-            self.threshold = w.threshold
-            self.alpha = w.alpha
-            self.build_sp = w.build_sp
-            self.binary = w.binary
-            self.silence_warnings = w.silence_warnings
-        except BaseException:
-            raise AttributeError(
-                "W object missing necessary attributes: "
-                "threshold, alpha, binary, build_sp, silent"
-            ) from None
+        if not all(hasattr(w, name) for name in ("sparse", "s0", "s1", "s2")):
+            raise TypeError("Spatial weights must provide sparse, s0, s1 and s2")
+        if w.sparse.shape != (len(y), len(y)):
+            raise ValueError("Spatial weights must have one row and column per vector")
+        self.w = w
+        settings = ("threshold", "alpha", "build_sp", "binary", "silence_warnings")
+        if all(hasattr(w, name) for name in settings):
+            for name in settings:
+                setattr(self, name, getattr(w, name))
+        elif permutations and self.rand.upper() == "A":
+            raise TypeError(
+                "rand='A' requires weights with threshold, alpha, build_sp, "
+                "binary and silence_warnings to rebuild distance bands"
+            )
 
         self.__moments()
         self.I = self.__calc(self.z)
