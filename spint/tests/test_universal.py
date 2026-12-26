@@ -605,3 +605,14 @@ class TestUniversal:
             pearsonr(T_P.flatten(), T_obs.flatten()),
             (0.23623562773229048, 0.033734908271368574),
         )
+
+    def test_Lenormand_avg_sa(self):
+        outflows, inflows, locs, dists, T_obs = self.ready()
+        model = Lenormand(inflows, outflows, dists, avg_sa=100)
+        np.testing.assert_allclose(model.beta, 3.15e-4 * 100**-0.177)
+
+    def test_Lenormand_more_destinations_than_origins(self):
+        outflows, inflows = np.array([4, 6]), np.array([5, 5, 5])
+        T = Lenormand(inflows, outflows, np.ones((2, 3))).flowmat()
+        assert T.shape == (2, 3)
+        np.testing.assert_array_equal(T.sum(axis=1), outflows)

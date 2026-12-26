@@ -98,7 +98,7 @@ class Lenormand(Universal):
         # Constants from the paper
         nu = 0.177
         alpha = 3.15 * 10 ** (-4)
-        self.beta = alpha * avg_sa ** (-nu)
+        return alpha * avg_sa ** (-nu)
 
     def flowmat(self):
         # Builds the matrix T from the parameter beta and a matrix of distances
@@ -120,7 +120,7 @@ class Lenormand(Universal):
             )
 
             # Pick random j according to Pij
-            j = np.random.choice(range(self.N), p=Pi)
+            j = np.random.choice(range(self.M), p=Pi)
 
             # Adjust values
             T[i, j] += 1
