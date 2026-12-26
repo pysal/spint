@@ -6,6 +6,8 @@ Tests for analysis of spatial autocorrelation within vectors
 __author__ = "Taylor Oshan tayoshan@gmail.com"
 
 
+from itertools import permutations
+
 import numpy as np
 import pytest
 from libpysal.weights.distance import DistanceBand
@@ -58,21 +60,21 @@ class TestVecMoran:
         assert pytest.approx(vmd.I) == -0.764603695022
         assert pytest.approx(vmd.p_z_sim) == 0.12411761124197379
 
-    def test_analytical_variance_matches_permutations(self):
-        """Permuting the vectors over fixed locations gives VI_rand."""
+    def test_analytical_moments_match_all_permutations(self):
+        """EI and VI_rand are the exact moments over all orders of the vectors."""
         rng = np.random.default_rng(0)
-        n = 15
+        n = 6
         origins = rng.random((n, 2)) * 10
         vecs = rng.exponential(size=(n, 2))
         y = np.column_stack([np.arange(n), origins, origins + vecs])
-        w = DistanceBand(origins, threshold=5, silence_warnings=True)
+        w = DistanceBand(origins, threshold=6, silence_warnings=True)
         vm = VecMoran(y, w, permutations=0)
 
         weights = w.sparse.toarray()
         z = vecs - vecs.mean(axis=0)
-        sims = []
-        for _ in range(20000):
-            p = z[rng.permutation(n)]
-            sims.append(n / w.s0 * np.sum((weights @ p) * p) / np.sum(z**2))
-        np.testing.assert_allclose(vm.EI, np.mean(sims), atol=0.002)
-        np.testing.assert_allclose(vm.VI_rand, np.var(sims), rtol=0.05)
+        values = [
+            n / w.s0 * np.sum((weights @ z[p]) * z[p]) / np.sum(z**2)
+            for p in map(list, permutations(range(n)))
+        ]
+        np.testing.assert_allclose(vm.EI, np.mean(values))
+        np.testing.assert_allclose(vm.VI_rand, np.var(values))

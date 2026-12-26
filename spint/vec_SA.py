@@ -128,6 +128,21 @@ class VecMoran:
                       p-value based on standard normal approximation from
                       permutations
 
+    Notes
+    -----
+    VI_rand is the permutation variance of Mantel's cross-product statistic,
+    given in equation 2 of Lee (2004) after Mantel (1967).
+
+    References
+    ----------
+    Lee, S.-I. (2004). A generalized significance testing method for global
+    measures of spatial association: an extension of the Mantel test.
+    Environment and Planning A, 36(9), 1687-1703.
+    https://doi.org/10.1068/a34143
+
+    Mantel, N. (1967). The detection of disease clustering and a generalized
+    regression approach. Cancer Research, 27(2), 209-220.
+
     Examples
     --------
     >>> import numpy as np
@@ -251,29 +266,17 @@ class VecMoran:
         W = self.w.s0
         s2 = self.w.s2
 
-        a2 = np.sum(np.dot(u, u)) / n
-        b2 = np.sum(np.dot(v, v)) / n
-        m2 = a2 + b2
-        a4 = np.sum(u**4) / n
-        b4 = np.sum(v**4) / n
-        ab = np.dot(u, v) / n
-        a2b2 = np.sum(u**2 * v**2) / n
-
-        def cross(p2, q2, pq, p2q2):
-            """Expected product of the cross-products of components p and q."""
-            pairs = s1 * (n * pq**2 - p2q2) / (n - 1)
-            triples = (s2 - 2 * s1) * (2 * p2q2 - n * pq**2) / ((n - 1) * (n - 2))
-            quads = (
-                (W**2 - s2 + s1)
-                * (n * p2 * q2 + 2 * n * pq**2 - 6 * p2q2)
-                / ((n - 1) * (n - 2) * (n - 3))
-            )
-            return pairs + triples + quads
-
-        EI2 = (
-            cross(a2, a2, a2, a4) + cross(b2, b2, b2, b4) + 2 * cross(a2, b2, ab, a2b2)
-        ) / (W**2 * m2**2)
-        self.VI_rand = EI2 - self.EI**2
+        # Permutation variance of sum(w * z), Lee (2004), equation 2
+        t = z - np.diag(np.diag(z))
+        t0 = t.sum()
+        t1 = 2 * np.sum(t**2)
+        t2 = 4 * np.sum(t.sum(axis=1) ** 2)
+        EZ2 = (
+            s1 * t1 / (2 * n * (n - 1))
+            + (s2 - 2 * s1) * (t2 - 2 * t1) / (4 * n * (n - 1) * (n - 2))
+            + (W**2 + s1 - s2) * (t0**2 + t1 - t2) / (n * (n - 1) * (n - 2) * (n - 3))
+        )
+        self.VI_rand = (n / (W * self.uv2ss)) ** 2 * EZ2 - self.EI**2
         self.seI_rand = self.VI_rand ** (1 / 2.0)
 
     def __calc(self, z):
