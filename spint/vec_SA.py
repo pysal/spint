@@ -254,16 +254,26 @@ class VecMoran:
         a2 = np.sum(np.dot(u, u)) / n
         b2 = np.sum(np.dot(v, v)) / n
         m2 = a2 + b2
-        a4 = np.sum(np.dot(np.dot(u, u), np.dot(u, u))) / n
-        b4 = np.sum(np.dot(np.dot(v, u), np.dot(v, v))) / n
-        n1 = a2**2 * ((n**2 - 3 * n + 3) * s1 - n * s2 + 3 * W**2)
-        n2 = a4 * ((n**2 - n) * s1 - 2 * n * s2 + 6 * W**2)
-        n3 = b2**2 * ((n**2 - 3 * n + 3) * s1 - n * s2 + 3 * W**2)
-        n4 = b4 * ((n**2 - n) * s1 - 2 * n * s2 + 6 * W**2)
-        d = (n - 1) * (n - 2) * (n - 3)
-        self.VI_rand = 1 / (W**2 * m2**2) * ((n1 - n2) / d + (n3 - n4) / d) + (
-            (a2 * b2) - m2**2
-        ) / (m2**2 * (n - 1) ** 2)
+        a4 = np.sum(u**4) / n
+        b4 = np.sum(v**4) / n
+        ab = np.dot(u, v) / n
+        a2b2 = np.sum(u**2 * v**2) / n
+
+        def cross(p2, q2, pq, p2q2):
+            """Expected product of the cross-products of components p and q."""
+            pairs = s1 * (n * pq**2 - p2q2) / (n - 1)
+            triples = (s2 - 2 * s1) * (2 * p2q2 - n * pq**2) / ((n - 1) * (n - 2))
+            quads = (
+                (W**2 - s2 + s1)
+                * (n * p2 * q2 + 2 * n * pq**2 - 6 * p2q2)
+                / ((n - 1) * (n - 2) * (n - 3))
+            )
+            return pairs + triples + quads
+
+        EI2 = (
+            cross(a2, a2, a2, a4) + cross(b2, b2, b2, b4) + 2 * cross(a2, b2, ab, a2b2)
+        ) / (W**2 * m2**2)
+        self.VI_rand = EI2 - self.EI**2
         self.seI_rand = self.VI_rand ** (1 / 2.0)
 
     def __calc(self, z):

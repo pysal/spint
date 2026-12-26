@@ -57,3 +57,22 @@ class TestVecMoran:
         vmd = VecMoran(self.vecs, wd, focus="destination", rand="B")
         assert pytest.approx(vmd.I) == -0.764603695022
         assert pytest.approx(vmd.p_z_sim) == 0.12411761124197379
+
+    def test_analytical_variance_matches_permutations(self):
+        """Permuting the vectors over fixed locations gives VI_rand."""
+        rng = np.random.default_rng(0)
+        n = 15
+        origins = rng.random((n, 2)) * 10
+        vecs = rng.exponential(size=(n, 2))
+        y = np.column_stack([np.arange(n), origins, origins + vecs])
+        w = DistanceBand(origins, threshold=5, silence_warnings=True)
+        vm = VecMoran(y, w, permutations=0)
+
+        weights = w.sparse.toarray()
+        z = vecs - vecs.mean(axis=0)
+        sims = []
+        for _ in range(20000):
+            p = z[rng.permutation(n)]
+            sims.append(n / w.s0 * np.sum((weights @ p) * p) / np.sum(z**2))
+        np.testing.assert_allclose(vm.EI, np.mean(sims), atol=0.002)
+        np.testing.assert_allclose(vm.VI_rand, np.var(sims), rtol=0.05)
