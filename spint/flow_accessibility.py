@@ -175,14 +175,13 @@ def Accessibility(
         False to keep assumption for regular unipartite graph.
     """
 
-    # convert numbers to integers
-    distances = np.array(distances.astype(int))
-    weights = np.array(weights.astype(int))
-    masses = np.array(masses.astype(int))
+    distances = np.array(distances, dtype=float)
+    weights = np.array(weights, dtype=float)
+    masses = np.array(masses, dtype=float)
     dest_nodes = np.array(dest_nodes.astype(str))
 
     # define error
-    if len(distances) != len(weights) != len(masses) != len(dest_nodes):
+    if len({len(distances), len(weights), len(masses), len(dest_nodes)}) > 1:
         raise ValueError(
             "One of the input array is different length then the others, "
             "but they should all be the same length. See notebook example "
@@ -229,8 +228,7 @@ def Accessibility(
             * (uniques * [dm])
         )
     elif all_destinations:
-        exists = v_bin.reshape(uniques, uniques)
-        output = idn * (nrows * [dm])
+        output = idn * (uniques * [dm])
     else:
         exists = v_bin.reshape(uniques, uniques)
         output = (

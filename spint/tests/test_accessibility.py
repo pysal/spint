@@ -36,3 +36,19 @@ class TestAccessibility:
         )
 
         np.testing.assert_array_equal(flow["results_all=False"], flow["acc_uni"])
+
+    def test_fractional_distances(self):
+        flow = _generate_dummy_flows()
+        args = flow["origin_ID"], flow["volume_in_unipartite"], flow["dest_masses"]
+        whole = Accessibility(args[0], flow["distances"], args[1], args[2])
+        tenth = Accessibility(args[0], flow["distances"] / 10, args[1], args[2])
+        np.testing.assert_allclose(tenth, whole / 10)
+
+    def test_all_destinations(self):
+        """Missing flows do not matter when all destinations compete."""
+        flow = _generate_dummy_flows()
+        nodes, dist, mass = flow["origin_ID"], flow["distances"], flow["dest_masses"]
+        volume = flow["volume_in_unipartite"]
+        result = Accessibility(nodes, dist, volume, mass, all_destinations=True)
+        expected = Accessibility(nodes, dist, volume * 0 + 1, mass)
+        np.testing.assert_allclose(result, expected)
